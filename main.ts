@@ -12,8 +12,14 @@ const entry = [
 ].join("\n");
 
 // Gate self-check: 1-780 chars, and the brief's own 120-word cap.
+// Also refuse brands/links outright: the brief bans both.
 const words = entry.split(/\s+/).filter(Boolean).length;
-if (entry.trim().length < 1 || entry.length > 780 || words > 120) {
+if (
+  entry.trim().length < 1 ||
+  entry.length > 780 ||
+  words > 120 ||
+  /https?:|www\./i.test(entry)
+) {
   throw new Error(`plan is ${entry.length} chars / ${words} words; gate needs 1-780 chars, brief at most 120 words`);
 }
 
